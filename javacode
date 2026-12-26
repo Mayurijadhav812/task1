@@ -1,0 +1,44 @@
+
+package task;
+
+import java.util.ArrayList;
+import java.util.HashSet;
+import java.util.List;
+import java.util.Set;
+
+public class Parking {
+
+    public static List<Integer> freeSpots(
+            int capacity,List<Integer>occupied) {
+
+        
+        if (capacity<=0) {
+            return List.of();
+        }
+
+        Set<Integer>occupiedSet =
+                (occupied==null)?Set.of():new HashSet<>(occupied);
+
+       
+        List<Integer>free=new ArrayList<>();
+
+
+        for (int slot=1;slot<=capacity;slot++) {
+
+            if (!occupiedSet.contains(slot)) {
+                free.add(slot);
+            }
+        }
+
+        return free;
+    }
+
+    public static void main(String[] args) {
+
+        List<Integer>occupied=List.of(2,4,5);
+
+        List<Integer> result=freeSpots(6, occupied);
+
+        System.out.println(result);
+    }
+}
